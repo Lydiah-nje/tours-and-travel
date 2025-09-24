@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twin Compass Tours</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Unforgettable safari experiences across Kenya, Tanzania, and beyond with Twin Compass Tours. Book your journey today.">
+  <meta name="keywords" content="Kenya safaris, Tanzania tours, East Africa travel, Safari packages, Twin Compass Tours">
+  <meta name="author" content="Twin Compass Tours">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#2b2b2b">
+  <meta property="og:title" content="Explore East Africa & Beyond | Twin Compass Tours">
+  <meta property="og:description" content="Plan your next adventure with Twin Compass Tours – your guide to East Africa.">
+  <meta property="og:image" content="https://twincompasstours.com/images/loogo.jpeg">
+  <meta property="og:url" content="https://twincompasstours.com/">
+  <meta property="og:type" content="website">
+    <link rel="canonical" href="https://twincompasstours.com/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Twin Compass Tours",
+    "url": "https://twincompasstours.com",
+    "description": "Safari tour operator offering tailored trips across East Africa.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KE"
+    },
+    "sameAs": [
+      "https://www.instagram.com/twincompasstours?igsh=OGQ5ZDc2ODk2ZA==",
+      "https://wa.me/254757043904", 
+      "https://www.tiktok.com/@twin.compass.tour?_t=ZM-8xpuNRycmkn&_r=1"
+    ]
+  }
+  </script>
+<style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f3ef;
+      color: #3e3e3e;
+    }
+
+    .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Ensures logo left, links right */
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 1rem 2rem;
+  color: white;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  z-index: 4;
+  box-sizing: border-box;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  display: inline;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.85);
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 100%;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+  .form-contact-container {
+        flex-direction: column;
+      }
+}
+
+
+.logo img {
+  vertical-align: middle;
+  height: 90px;
+  width: 90px;
+}
+
+
+
+    .hero {
+  position: relative;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.hero-carousel {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 1;
+}
+
+.carousel-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 3;
+  background: rgba(0, 0, 0, 0.5);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #eae4dc;
+  text-align: center;
+  padding: 0 1rem;
+}
+  
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .hero-content p {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #eae4dc;
+    }
+
+
+    .btn-primary {
+      background-color: #bfa25a;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+     .reviews {
+      background-color: #eae4dc;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .review-card {
+      background-color: white;
+      margin: 1rem auto;
+      max-width: 600px;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-style: italic;
+      display: grid;
+    }
+
+    .reviewer {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #4e3629;
+    }
+    .floating-review-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #bfa25a;
+  color: white;
+  padding: 12px 18px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  transition: background-color 0.3s ease;
+}
+
+.floating-review-btn:hover {
+  background-color: #a78e3d;
+}
+
+
+    .stars {
+      color: #ffcc00;
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .section.light {
+      background-color: #eae4dc;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 1.5rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    .card1 {
+      background-color:burlywood;
+      padding: 1.5rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .services-list {
+      list-style: none;
+      padding: 0;
+      max-width: 500px;
+      margin: 2rem auto;
+      text-align: left;
+    }
+
+    .services-list li {
+      padding: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .footer {
+      background-color: #4e3629;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    .icon {
+  max-width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+  .form-contact-container {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4rem;
+      margin-top: 3rem;
+      justify-content: center;
+    }
+    .form-contact-container > div {
+      flex: 1 1 400px;
+    }
+    .form-contact-container h2 {
+      text-align: center;
+      color: #4e3629;
+      margin-bottom: 1rem;
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #4e3629;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #bfa25a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #a78e3d;
+    }
+  </style>
+</head>
+<body>
+ <header class="hero">
+  <nav class="navbar">
+  <div class="logo">
+    <img src="images/loogo.jpeg" alt="Twin Compass Tours Logo">
+  </div>
+  <div class="hamburger" onclick="toggleNav()">☰</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Tours</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+    <li><a href="#reviews">Testimonials</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+  </ul>
+</nav>
+
+
+  <div class="hero-carousel">
+    <div class="carousel-slide active">
+      <img src="images/elephants.jpeg" alt="Safari 1">
+    </div>
+    <div class="carousel-slide">
+      <img src="images/zebras.jpeg" alt="Safari 2">
+    </div>
+    <div class="carousel-slide">
+      <img src="images/animal2.jpeg" alt="Safari 3">
+    </div>
+  </div>
+  
+
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1>Explore East Africa & Beyond</h1>
+      <p>Your journey, our compass</p>
+    </div>
+  </div>
+</header>
+
+  <section id="destinations" class="section">
+    <h2>Top Destinations</h2>
+    <div class="grid">
+      <div class="card1">Kenya</div>
+      <div class="card1">Tanzania</div>
+      <div class="card1">Uganda</div>
+      <div class="card1">Rwanda</div>
+      <div class="card1">Dubai</div>
+      <div class="card1">Bali</div>
+      <div class="card1">Malaysia</div>
+      <div class="card1">Singapore</div>
+    </div>
+  </section>
+
+  <section id="about" class="section light">
+    <h2>About Us</h2>
+  <p>At Twin Compass Tours, we specialize in creating unforgettable safari experiences.With a deep passion for nature, culture, and seamless travel, we connect you to the heart of East Africa through tailor-made journeys that are both thrilling and stress-free.In addition to our safari offerings, we provide reliable ticketing services for domestic and international flights,hotel reservations, and airport transfers.
+Whether you're planning a luxury getaway, group tour, or solo adventure, we handle every detail with care, professionalism, and personalized service.</p>
+  </section>
+
+
+<section id="packages" class="section">
+  <h2>Safari Packages</h2>
+  <div class="grid">
+    <div class="card">
+        <img src="images/animal2.jpeg" alt="Kenya Tanzania Safari" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px 6px 0 0;">
+      <h3>10-Day Kenya–Tanzania Safari</h3>
+      <p>Explore Masai Mara, Lake Nakuru, Amboseli, Serengeti, and Ngorongoro Crater with full-board accommodation and all game drives included.</p>
+      <a href="10-day-itinerary.html" class="btn-primary">View Itinerary</a>
+    </div>
+    <div class="card">
+        <img src="images/elephant.jpeg" alt="Kenya Tanzania Safari" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px 6px 0 0;">
+      <h3>7-Day Classic Kenya Safari</h3>
+      <p>Visit Masai Mara, Lake Nakuru, Naivasha, and Amboseli. Ideal for travelers wanting diversity in landscapes and wildlife within a week.</p>
+      <a href="7-day-itinerary.html" class="btn-primary">View Itinerary</a>
+    </div>
+    <div class="card">
+        <img src="images/giraffe.jpeg" alt="Kenya Tanzania Safari" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px 6px 0 0;">
+      <h3>6-Day Mara & Amboseli Safari</h3>
+      <p>Experience the Big Five and scenic landscapes from Masai Mara to Amboseli beneath Mt. Kilimanjaro.</p>
+      <a href="6-day-itinerary.html" class="btn-primary">View Itinerary</a>
+    </div>
+    <div class="card">
+        <img src="images/animal1.jpeg" alt="Kenya Tanzania Safari" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px 6px 0 0;">
+      <h3>5-Day Mara–Nakuru–Naivasha Safari</h3>
+      <p>Discover the wild beauty of Masai Mara and Lake Nakuru's flamingos, ending at the relaxing Lake Naivasha.</p>
+      <a href="5-day-itinerary.html" class="btn-primary">View Itinerary</a>
+    </div>
+    <div class="card">
+        <img src="images/zebra.jpeg" alt="Kenya Tanzania Safari" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px 6px 0 0;">
+      <h3>4-Day Mara & Nakuru Express</h3>
+      <p>Short on time? Enjoy iconic game drives in Masai Mara and Lake Nakuru in this compact safari experience.</p>
+      <a href="4-day-itinerary.html" class="btn-primary">View Itinerary</a>
+    </div>
+    <div class="card">
+        <img src="images/lion.jpeg" alt="Kenya Tanzania Safari" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px 6px 0 0;">
+      <h3>3-Day Masai Mara Getaway</h3>
+      <p>Perfect weekend escape to one of Africa’s most famous reserves — ideal for wildlife lovers and first-timers.</p>
+      <a href="3-day-itinerary.html" class="btn-primary">View Itinerary</a>
+    </div>
+  </div>
+</section>
+<section id="reviews" class="reviews">
+    <h2>What Our Travelers Say</h2>
+    <div class="review-card">
+      "Absolutely breathtaking experience in Masai Mara. The guides were knowledgeable and friendly."
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">— Wanjiku Mwangi</div>
+    </div>
+    <div class="review-card">
+      "Twin Compass Tours planned every detail perfectly. Loved our stay in Amboseli!"
+      <div class="stars">★★★★☆</div>
+      <div class="reviewer">— Brian Otieno</div>
+    </div>
+    <div class="review-card">
+      "Highly recommend them for family safaris. My kids had the best time spotting animals."
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">— Achieng Oloo</div>
+    </div>
+    <div class="review-card">
+      "Best holiday ever! Professional service from booking to game drives."
+      <div class="stars">★★★★☆</div>
+      <div class="reviewer">— Kevin Njoroge</div>
+    </div>
+    <div class="review-card">
+      "The cultural experience in Tanzania was unforgettable. Kudos to the team!"
+      <div class="stars">★★★★★</div>
+      <div class="reviewer">— Fatuma Abdi</div>
+    </div>
+</section>
+
+
+  <section id="services" class="section">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: center;">
+    
+    <div style="flex: 1; min-width: 300px;">
+      <img src="images/lion.jpeg" alt="Safari Services" style="width: 100%; border-radius: 6px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+    </div>
+
+    <div style="flex: 1; min-width: 300px;">
+    <h2>Why choose Twin Compass Tours?</h2>
+    <ul class="services-list">
+      <li>✅ Experienced local guides</li>
+      <li>✅ Customized itineraries</li>
+      <li>✅ 24/7 customer support</li>
+      <li>✅ Affordable & transparent pricing</li>
+      <li>✅ Trusted ticketing and booking services</li>
+    </ul>
+  </section>
+
+   <section id="contact" class="section light">
+  <div class="form-contact-container">
+    <div>
+      <h2>Contact Us</h2>
+      <p>Nairobi, Kenya</p>
+      <p>Phone: +254757043904 / +254703763833</p>
+      <p>Email: twincompasstours@gmail.com</p>
+      <div style="margin-top: 2rem;">
+        <h3>Chat with us on </h3>
+        <div style="font-size: 1.5rem; display: flex; justify-content: center; gap: 1rem;">
+          <a href="https://wa.me/254757043904" target="_blank">
+            <img src="images/What.jpeg" alt="Chat with us on WhatsApp" class="icon" style="max-width: 150px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+          </a>
+          <a href="https://www.tiktok.com/@twin.compass.tour?_t=ZM-8xpuNRycmkn&_r=1" target="_blank" title="Tiktok">
+            <img src="images/tiktok.png" alt="Tiktok" class="icon" style="max-width: 150px;" />
+          </a>
+          <a href="https://www.instagram.com/twincompasstours?igsh=OGQ5ZDc2ODk2ZA==" target="_blank" title="Instagram">
+            <img src="images/insta.jpeg" alt="Instagram" class="icon" style="max-width: 150px;"/>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="text-align: center; color: #4e3629;">Book Your Safari</h2>
+      <form id="bookingForm">
+        <label for="package"> Safari Package</label>
+        <select id="package" name="package" required>
+          <option value="">-- Choose a Safari Package --</option>
+          <option value="10-Day Kenya–Tanzania Safari">10-Day Kenya–Tanzania Safari</option>
+          <option value="7-Day Classic Kenya Safari">7-Day Classic Kenya Safari</option>
+          <option value="6-Day Mara & Amboseli Safari">6-Day Mara & Amboseli Safari</option>
+          <option value="5-Day Mara–Nakuru–Naivasha Safari">5-Day Mara–Nakuru–Naivasha Safari</option>
+          <option value="4-Day Mara & Nakuru Express">4-Day Mara & Nakuru Express</option>
+          <option value="3-Day Masai Mara Getaway">3-Day Masai Mara Getaway</option>
+        </select>
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" required />
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required />
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required />
+        <label for="traveldate">Preferred Travel Date</label>
+        <input type="date" id="traveldate" name="traveldate" required />
+        <label for="message">Additional Notes</label>
+        <textarea id="message" name="message" rows="4" placeholder="Let us know your expectations or custom requests..."></textarea>
+        <button type="submit" style="margin-top: 1.5rem; width: 100%; padding: 0.75rem; background-color: #bfa25a; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer;">
+          Submit Booking Request
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+  <footer class="footer">
+    <p>&copy; 2025 Twin Compass Tours. All Rights Reserved.</p>
+  </footer>
+  <a href="review.html#review-form" class="floating-review-btn">⭐ Rate your experience</a>
+
+</body>
+<script>
+  // Autofill safari package name if passed via URL (preselect option)
+  const params = new URLSearchParams(window.location.search);
+  const pkg = params.get("package");
+  if (pkg) {
+    const packageSelect = document.getElementById("package");
+    for (let opt of packageSelect.options) {
+      if (opt.value === decodeURIComponent(pkg.replace(/\+/g, " "))) {
+        opt.selected = true;
+        break;
+      }
+    }
+  }
+
+  // Handle form submission
+  const form = document.getElementById("bookingForm");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = {
+      package: document.getElementById("package").value,
+      fullname: document.getElementById("fullname").value,
+      email: document.getElementById("email").value,
+      phone: document.getElementById("phone").value,
+      traveldate: document.getElementById("traveldate").value,
+      message: document.getElementById("message").value
+    };
+
+    try {
+      await fetch("https://script.google.com/macros/s/AKfycbx2ppeaEnmbxOnce6FzHlfpfOi2dA3L3pRWAJekuriR9qL_1y29U06R21EoSIT1CY_Tcg/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+
+      alert("✅ Booking submitted successfully! We will contact you soon.");
+      form.reset();
+    } catch (error) {
+      alert("❌ Error submitting booking. Please try again later.");
+      console.error("Submission error:", error);
+    }
+  });
+</script>
+
+<script>
+  let slides = document.querySelectorAll('.carousel-slide');
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 4000); 
+   function toggleNav() {
+    document.getElementById("nav-links").classList.toggle("active");
+  }
+</script>
+
+</html>
